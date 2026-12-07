@@ -1,0 +1,14 @@
+# The node is listed explicitly instead of using MSECTOR(emissions_sector, "Other"), because indirect
+# emissions are mapped to the Other sector but are shown separately in the chart.
+
+- query =
+    DIVIDE(
+      MV(
+        other_indirect_emissions_non_energetic_co2,
+        "direct_reporting_emissions_co2_production - direct_reporting_emissions_co2_capture"
+      )
+      ,
+      THOUSANDS
+    )
+
+- unit = T

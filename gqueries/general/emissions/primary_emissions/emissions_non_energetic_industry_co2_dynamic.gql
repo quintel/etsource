@@ -1,0 +1,16 @@
+# Non-energetic CO2 emissions of industry.
+# The dynamic emissions include emissions from the energy graph and molecule graph.
+# The query primary_co2_emission_of_non_energetic only includes the industry sector.
+# The transformation nodes are not included because counting their emissions within the
+# primary emission method gives inaccurate results.
+
+- query =
+    DIVIDE(
+      SUM(
+        Q(primary_co2_emission_of_non_energetic)
+      ),
+      THOUSANDS
+    )
+- unit = T
+
+

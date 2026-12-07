@@ -1,0 +1,14 @@
+- query =
+    DIVIDE(
+      SUM(
+        MV(
+          INTERSECTION(
+            MSECTOR(emissions_sector, "Agriculture"),
+            MUSE(non_energetic)
+          ),
+          "direct_reporting_emissions_co2_production - direct_reporting_emissions_co2_capture"
+        )
+      ),
+      THOUSANDS
+    )
+- unit = T
