@@ -1,0 +1,11 @@
+# Non-energetic other GHG emissions of other sectors (direct emissions)
+
+- unit = MT
+- query =
+    DIVIDE(
+      SUM(
+        V(INTERSECTION(SECTOR(emissions_sector, "Other"), USE(non_energetic)), direct_reporting_emissions_other_ghg_emissions),
+        MV(INTERSECTION(MSECTOR(emissions_sector, "Other"), MUSE(non_energetic)), direct_reporting_emissions_other_ghg_emissions)
+      ),
+      BILLIONS
+    )

@@ -1,4 +1,7 @@
 - query =
-    AREA(energetic_emissions_other_ghg_industry) * MILLIONS
+    SUM(
+      MV(industry_non_specified_energetic_other_ghg, direct_reporting_emissions_other_ghg_emissions),
+      MV(industry_refineries_energetic_other_ghg, direct_reporting_emissions_other_ghg_emissions)
+    ) / THOUSANDS
 
 - unit = T

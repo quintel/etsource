@@ -1,0 +1,18 @@
+# Non-energetic CO2 emissions of industry: inventory values (molecules graph) and modelled
+# process emissions of refineries and fertilizer production (energy graph)
+
+- query =
+    SUM(
+      V(industry_refinery_transformation_crude_oil, "direct_reporting_emissions_co2_production - direct_reporting_emissions_co2_capture"),
+      V(industry_chemicals_fertilizers_external_coupling_node_non_energetic, "direct_reporting_emissions_co2_production - direct_reporting_emissions_co2_capture"),
+      V(industry_chemicals_fertilizers_steam_methane_reformer_hydrogen, "direct_reporting_emissions_co2_production - direct_reporting_emissions_co2_capture"),
+      MV(industry_chemicals_non_energetic_co2, "direct_reporting_emissions_co2_production - direct_reporting_emissions_co2_capture"),
+      MV(industry_steel_non_energetic_co2, "direct_reporting_emissions_co2_production - direct_reporting_emissions_co2_capture"),
+      MV(industry_aluminium_non_energetic_co2, "direct_reporting_emissions_co2_production - direct_reporting_emissions_co2_capture"),
+      MV(industry_other_metals_non_energetic_co2, "direct_reporting_emissions_co2_production - direct_reporting_emissions_co2_capture"),
+      MV(industry_paper_non_energetic_co2, "direct_reporting_emissions_co2_production - direct_reporting_emissions_co2_capture"),
+      MV(industry_food_non_energetic_co2, "direct_reporting_emissions_co2_production - direct_reporting_emissions_co2_capture"),
+      MV(industry_other_non_energetic_co2, "direct_reporting_emissions_co2_production - direct_reporting_emissions_co2_capture")
+    ) / THOUSANDS
+
+- unit = T
