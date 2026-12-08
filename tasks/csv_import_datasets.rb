@@ -7,7 +7,7 @@ namespace :import do
   task csv_import_datasets: :environment do
     raise ArgumentError, 'missing CSV argument' unless ENV['CSV']
 
-    full_dataset = (ENV['FULL_DATASET'] || 'nl').freeze
+    full_dataset = (ENV['FULL_DATASET'] || 'nl2023').freeze
 
     # Needs this magic in order to remove starting \uFEFF character
     csv_string = File.read(ENV['CSV']).sub("\xEF\xBB\xBF", "").gsub("\r", "")

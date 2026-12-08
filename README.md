@@ -206,7 +206,7 @@ SHARE(cng, cars) # => 0.5
 
 CSV files containing shares can be given whatever name you want, but it should
 be consistent across every region, i.e. if you add a "cng.csv" file to
-"datasets/nl/shares", then a similar file should be added for the other
+"datasets/nl2023/shares", then a similar file should be added for the other
 regions also.
 
 ##### CENTRAL_PRODUCTION(node_key)

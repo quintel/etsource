@@ -39,6 +39,6 @@ desc <<-DESC
   imports the curves for that country and year; if no YEAR is provided, import the year that is listed in
   curves.yml for that country.
 
-  DATASET=nl YEAR=2015 rake import
+  DATASET=nl2023 YEAR=2023 rake import
 DESC
 task :import => ['import:curves']
