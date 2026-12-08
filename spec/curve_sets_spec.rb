@@ -1,7 +1,7 @@
 require 'spec_helper'
 
 def nl_curve_sets
-  Atlas::Dataset.find(:nl).curve_sets
+  Atlas::Dataset.find(:nl2023).curve_sets
 end
 
 Atlas::Dataset.all.each do |dataset|

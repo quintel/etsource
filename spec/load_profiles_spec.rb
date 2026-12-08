@@ -7,7 +7,7 @@ describe 'Load profiles' do
   CURVE_GLOB = '{,weather/default}/*.csv'
 
   def self.nl_profiles
-    profiles_dir = Atlas::Dataset.find(:nl).dataset_dir.join('curves')
+    profiles_dir = Atlas::Dataset.find(:nl2023).dataset_dir.join('curves')
 
     Pathname.glob(profiles_dir.join(CURVE_GLOB)).map do |path|
       path.relative_path_from(profiles_dir).to_s.gsub(/\.csv$/, '')
