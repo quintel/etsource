@@ -4,11 +4,11 @@ class CurveImporter
   require_relative "symlinker"
 
   WEATHER_YEAR_SPECIAL_YEARS = [1987, 1997, 2004]
-  DEFAULT_AREA = "nl"
+  DEFAULT_AREA = "nl2023"
   SKIP_STARTS = %w(flh)
 
   def initialize(country, year)
-    # If ETSource country is nl (either nl2012, nl2013, nl or nl2016),
+    # If ETSource country is nl (either nl2019, nl2023),
     # one should look for nl in ETDataset folder
     @country = country
     @etdataset_country = country.start_with?('nl') ? 'nl' : country

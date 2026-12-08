@@ -30,10 +30,10 @@ task deduplicate_curves: :environment do
     )
   end
 
-  nl = Atlas::Dataset.find(:nl)
+  nl = Atlas::Dataset.find(:nl2023)
 
   Atlas::Dataset::Full.all.each do |ds|
-    next if ds.key == :nl
+    next if ds.key == :nl2023
 
     dedup_curves(
       nl.dataset_dir.join('curves'),
