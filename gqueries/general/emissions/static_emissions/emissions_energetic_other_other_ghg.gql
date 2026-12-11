@@ -1,0 +1,16 @@
+# Nodes are listed explicitly instead of using MSECTOR(emissions_sector, "Other"), because indirect
+# emissions are also mapped to the Other sector but are shown separately in the chart.
+
+- query =
+    DIVIDE(
+      SUM(
+        MV(
+          other_other_transportation_energetic_other_ghg,
+          other_non_specified_energetic_other_ghg,
+          direct_reporting_emissions_other_ghg_emissions
+        )
+      ),
+      THOUSANDS
+    )
+
+- unit = T

@@ -1,0 +1,22 @@
+# The nodes are listed explicitly instead of using MSECTOR(emissions_sector, "Industry"), because
+# that method would also include dynamic emissions calculated through the molecule graph.
+
+- query =
+    DIVIDE(
+      SUM(
+        MV(
+          industry_chemicals_non_energetic_co2,
+          industry_steel_non_energetic_co2,
+          industry_aluminium_non_energetic_co2,
+          industry_other_metals_non_energetic_co2,
+          industry_paper_non_energetic_co2,
+          industry_food_non_energetic_co2,
+          industry_other_non_energetic_co2,
+          "direct_reporting_emissions_co2_production - direct_reporting_emissions_co2_capture"
+        ),
+      ),
+      THOUSANDS
+    )
+- unit = T
+
+
