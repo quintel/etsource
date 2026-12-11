@@ -1,0 +1,12 @@
+# Nodes are listed explicitly instead of using MSECTOR(emissions_sector, "Energy"), because that would
+# also include molecules_other_utilisation_delayed_emitted_co2
+# (already counted in emissions_delayed_emitted_co2 and part of dynamic emissions)
+# and molecules_direct_air_capture_co2 (part of dynamic emissions).
+
+- query =
+    SUM(
+      MV(energy_ccus_non_energetic_co2, "direct_reporting_emissions_co2_production - direct_reporting_emissions_co2_capture"),
+      MV(energy_fugitive_emissions_non_energetic_co2, "direct_reporting_emissions_co2_production - direct_reporting_emissions_co2_capture")
+    ) / THOUSANDS
+
+- unit = T
