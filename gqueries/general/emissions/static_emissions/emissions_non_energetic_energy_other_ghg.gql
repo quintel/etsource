@@ -1,0 +1,14 @@
+- query =
+    DIVIDE(
+      SUM(
+        MV(
+          INTERSECTION(
+            MSECTOR(emissions_sector, "Energy"),
+            MUSE(non_energetic)
+          ),
+          direct_reporting_emissions_other_ghg_emissions
+        )
+      ),
+      THOUSANDS
+    )
+- unit = T
