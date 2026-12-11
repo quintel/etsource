@@ -4,7 +4,9 @@
             V(INTERSECTION(G(final_demand_group),SECTOR(energy)), primary_co2_emission),
             - MV(molecules_direct_air_capture_co2, demand)
             ) / THOUSANDS,
-        AREA(energetic_emissions_other_ghg_energy) * MILLIONS
+            Q(emissions_non_energetic_energy_co2),
+            Q(emissions_non_energetic_energy_other_ghg),
+            Q(emissions_energetic_energy_other_ghg)
         )
 
 - unit = T

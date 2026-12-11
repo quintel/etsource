@@ -8,9 +8,17 @@
                 industry_final_demand_for_other_paper_wood_pellets,
                 industry_final_demand_for_other_paper_crude_oil,
                 industry_final_demand_for_other_paper_steam_hot_water,
-                primary_co2_emission),
-                - MV(industry_other_paper_captured_co2, demand)
+                primary_co2_emission
+            ),
+            - MV(industry_other_paper_captured_co2, demand),
+            MV(
+                industry_paper_non_energetic_co2,
+                "direct_reporting_emissions_co2_production - direct_reporting_emissions_co2_capture"
+            ),
+            MV(
+                industry_paper_non_energetic_other_ghg,
+                direct_reporting_emissions_other_ghg_emissions
+            )
         ) / THOUSANDS
-
 
 - unit = T

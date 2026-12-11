@@ -3,9 +3,18 @@
         Q(co2_sheet_industry_chemical_energetic_co2_emissions),
         Q(industry_chemical_non_energetic_co2_emissions),
         SUM(
-            AREA(non_energetic_emissions_co2_chemical_industry),
-            AREA(non_energetic_emissions_other_ghg_chemical_industry)
-        ) * MILLIONS
+            MV(
+                industry_chemicals_non_energetic_co2,
+                "direct_reporting_emissions_co2_production - direct_reporting_emissions_co2_capture"
+            ),
+            MV(
+                industry_chemicals_non_energetic_other_ghg,
+                industry_fertilizers_non_energetic_other_ghg,
+                industry_refineries_energetic_other_ghg,
+                industry_refineries_non_energetic_other_ghg,
+                direct_reporting_emissions_other_ghg_emissions
+            )
+        ) / THOUSANDS
     )
 
 - unit = T
