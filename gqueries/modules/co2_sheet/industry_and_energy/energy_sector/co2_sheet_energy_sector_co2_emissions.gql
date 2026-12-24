@@ -1,0 +1,16 @@
+- query =
+    DIVIDE(
+      SUM(
+        V(
+          INTERSECTION(
+            G(final_demand_group),
+            SECTOR(energy)
+          ),
+          primary_co2_emission
+        ),
+        NEG(MV(molecules_direct_air_capture_co2, demand))
+      ),
+      THOUSANDS
+    )
+
+- unit = T

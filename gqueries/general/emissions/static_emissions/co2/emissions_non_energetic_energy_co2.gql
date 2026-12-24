@@ -1,0 +1,17 @@
+# Non-energetic CO2 emissions from energy sector.
+# Delayed CO2 emissions excluded explicitly since these are not statically modelled.
+
+- query =
+    DIVIDE(
+      SUM(
+        MV(
+          EXCLUDE(
+            INTERSECTION(MSECTOR(emissions_sector, "Energy"), MUSE(non_energetic)),
+            MV(molecules_other_utilisation_delayed_emitted_co2)
+          ),
+          direct_reporting_emissions_co2_production
+        )
+      ),
+      THOUSANDS
+    )
+- unit = T

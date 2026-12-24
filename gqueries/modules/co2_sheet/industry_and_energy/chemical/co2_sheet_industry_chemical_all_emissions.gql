@@ -1,0 +1,15 @@
+# Sums dynamic and static emissions of the chemical industry (includes refineries, fertilizers and
+# chemical other).
+# First query sums the total primary energetic CO2 emissions.
+# Second query sums the primary non-energetic CO2 emissions (fertilizers and chemical other).
+# Third query sums the static non-energetic CO2 emissions.
+# Fourth query sums the total other GHG emissions.
+
+- query =
+    SUM(
+      Q(co2_sheet_industry_chemical_energetic_co2_emissions),
+      Q(industry_chemical_non_energetic_co2_emissions),
+      Q(co2_sheet_industry_chemical_non_energetic_co2_static),
+      Q(co2_sheet_industry_chemical_other_ghg)
+    )
+- unit = T

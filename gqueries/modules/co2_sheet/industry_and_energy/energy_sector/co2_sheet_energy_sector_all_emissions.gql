@@ -1,0 +1,14 @@
+# Sums dynamic and static emissions of the energy sector.
+# First query sums the total primary energetic CO2 emissions.
+# Second query sums the static non-energetic CO2 emissions.
+# Third query sums the static non-energetic other GHG emissions.
+# Fourth query sums the static energetic other GHG emissions.
+
+- query =
+    SUM(
+      Q(co2_sheet_energy_sector_co2_emissions),
+      Q(emissions_non_energetic_energy_co2),
+      Q(emissions_non_energetic_energy_other_ghg),
+      Q(emissions_energetic_energy_other_ghg)
+    )
+- unit = T

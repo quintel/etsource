@@ -1,0 +1,20 @@
+# The CO2 capture nodes from industry transformation need to be excluded from static emisisons
+
+- query =
+    DIVIDE(
+      SUM(
+        MV(
+          EXCLUDE(
+            INTERSECTION(MSECTOR(emissions_sector, "Industry"), MUSE(non_energetic)),
+            MV(
+              energy_chemical_refineries_transformation_external_coupling_node_co2,
+              energy_chemical_fertilizers_transformation_external_coupling_node_co2,
+              energy_chemical_other_transformation_external_coupling_node_co2
+            )
+          ),
+          direct_reporting_emissions_co2_production
+        )
+      ),
+      THOUSANDS
+    )
+- unit = T
