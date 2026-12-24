@@ -4,9 +4,8 @@
 - query =
     DIVIDE(
       SUM(
-        MV(
-          other_other_transportation_energetic_other_ghg,
-          other_non_specified_energetic_other_ghg,
+        V(
+          INTERSECTION(MSECTOR(emissions_sector, "Other"), MUSE(energetic)),
           direct_reporting_emissions_other_ghg_emissions
         )
       ),
