@@ -1,17 +1,14 @@
 # Total energetic CO2 emissions
 
 - query =
-    PRODUCT(
-      SUM(
-        Q(primary_co2_emission_of_agriculture),
-        Q(primary_co2_emission_of_buildings),
-        Q(primary_co2_emission_of_bunkers),
-        Q(primary_co2_emission_of_energy),
-        Q(primary_co2_emission_of_households),
-        Q(primary_co2_emission_of_industry),
-        Q(primary_co2_emission_of_other),
-        Q(primary_co2_emission_of_transport)
-      ),
-      MILLIONS
+    SUM(
+      Q(primary_co2_emission_of_agriculture),
+      Q(primary_co2_emission_of_buildings),
+      Q(primary_co2_emission_of_bunkers),
+      Q(primary_co2_emission_of_energy),
+      Q(primary_co2_emission_of_households),
+      Q(primary_co2_emission_of_industry),
+      Q(primary_co2_emission_of_other),
+      Q(primary_co2_emission_of_transport)
     )
-- unit = T
+- unit = MT

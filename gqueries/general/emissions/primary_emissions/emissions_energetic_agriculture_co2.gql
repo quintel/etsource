@@ -1,10 +1,13 @@
 - query =
-    SUM(
+    DIVIDE(
+      SUM(
         V(
-            agriculture_useful_demand_electricity,
-            agriculture_useful_demand_useable_heat,
-            primary_co2_emission
+          agriculture_useful_demand_electricity,
+          agriculture_useful_demand_useable_heat,
+          primary_co2_emission
         )
-    ) / THOUSANDS
+      ),
+      BILLIONS
+    )
 
-- unit = T
+- unit = MT

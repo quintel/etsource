@@ -1,8 +1,11 @@
 - query =
     DIVIDE(
-      SUM(
-        Q(emissions_energetic_all_co2),
-        Q(emissions_energetic_all_other_ghg)
+      PRODUCT(
+        SUM(
+          Q(emissions_energetic_all_co2),
+          Q(emissions_energetic_all_other_ghg)
+        ),
+        MILLIONS
       ),
       SUM(
         Q(co2_sheet_agriculture_total_emissions),
