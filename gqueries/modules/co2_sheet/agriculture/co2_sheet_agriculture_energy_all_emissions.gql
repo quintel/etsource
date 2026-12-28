@@ -1,8 +1,11 @@
 # Query is composed of primary CO2 emissions and energetic other GHG emissions
 
 - query =
-    SUM(
-      Q(emissions_energetic_agriculture_co2),
-      Q(emissions_energetic_agriculture_other_ghg)
+    PRODUCT(
+      SUM(
+        Q(emissions_energetic_agriculture_co2),
+        Q(emissions_energetic_agriculture_other_ghg)
+      ),
+      MILLIONS
     )
 - unit = T

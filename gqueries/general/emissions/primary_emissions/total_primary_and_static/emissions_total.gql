@@ -1,9 +1,12 @@
 - query =
-    SUM(
-      Q(emissions_energetic_all_co2),
-      Q(emissions_energetic_all_other_ghg),
-      Q(emissions_non_energetic_all_co2),
-      Q(emissions_non_energetic_all_other_ghg),
-      Q(emissions_delayed_emitted_co2)
+    PRODUCT(
+      SUM(
+        Q(emissions_energetic_all_co2),
+        Q(emissions_energetic_all_other_ghg),
+        Q(emissions_non_energetic_all_co2),
+        Q(emissions_non_energetic_all_other_ghg),
+        Q(primary_co2_emission_of_delayed_emissions)
+      ),
+      MILLIONS
     )
 - unit = T

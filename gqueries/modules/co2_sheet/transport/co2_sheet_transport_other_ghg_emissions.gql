@@ -1,7 +1,10 @@
 - query =
-    SUM(
-      Q(emissions_energetic_transport_other_ghg),
-      Q(emissions_energetic_bunkers_other_ghg)
+    PRODUCT(
+      SUM(
+        Q(emissions_energetic_transport_other_ghg),
+        Q(emissions_energetic_bunkers_other_ghg)
+      ),
+      MILLIONS
     )
 
 - unit = T

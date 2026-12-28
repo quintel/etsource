@@ -4,12 +4,12 @@
 # 3. Indrect CO2 emissions
 
 - query =
-    SUM(
-      PRODUCT(
+    PRODUCT(
+      SUM(
         Q(primary_co2_emission_of_other),
-        MILLIONS
+        Q(emissions_energetic_other_other_ghg),
+        Q(direct_emissions_indirect_emissions_co2)
       ),
-      Q(emissions_energetic_other_other_ghg),
-      Q(direct_emissions_indirect_emissions_co2)
+      MILLIONS
     )
 - unit = T
