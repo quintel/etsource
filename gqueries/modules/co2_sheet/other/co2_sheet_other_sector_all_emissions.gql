@@ -1,0 +1,15 @@
+# Other consists of:
+# 1. Primary CO2 emissions of other sector
+# 2. Energetic other GHG emissions of other sector
+# 3. Indirect CO2 emissions
+
+- query =
+    PRODUCT(
+      SUM(
+        Q(primary_co2_emission_of_other),
+        Q(emissions_energetic_other_other_ghg),
+        Q(direct_emissions_indirect_emissions_co2)
+      ),
+      MILLIONS
+    )
+- unit = T

@@ -1,0 +1,12 @@
+# Industry other consists of:
+# 1. Primary CO2 emissions of industry other sector
+# 2. Static non-energetic CO2 emissions of industry other sector
+# 3. Static other GHG emissions of industry non-specified and industry other sector
+
+- query =
+    SUM(
+      Q(co2_sheet_industry_other_co2_emissions),
+      Q(co2_sheet_industry_other_non_energetic_co2_static),
+      Q(co2_sheet_industry_other_other_ghg)
+    )
+- unit = T

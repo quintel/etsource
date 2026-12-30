@@ -1,15 +1,18 @@
 - query =
     DIVIDE(
-      SUM(
-        Q(emissions_energetic_all_co2),
-        Q(emissions_energetic_all_other_ghg)
+      PRODUCT(
+        SUM(
+          Q(emissions_energetic_all_co2),
+          Q(emissions_energetic_all_other_ghg)
+        ),
+        MILLIONS
       ),
       SUM(
         Q(co2_sheet_agriculture_total_emissions),
         Q(co2_sheet_industry_energy_other_total_emissions),
         Q(co2_sheet_transport_total_emissions),
         Q(co2_sheet_buildings_households_total_emissions),
-        Q(co2_sheet_indirect_delayed_emissions)
+        Q(co2_sheet_delayed_emissions)
       )
     ) * 100
 - unit = %

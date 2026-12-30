@@ -1,0 +1,14 @@
+# Other GHG emissions of industry non-specified and non-energetic industry other
+
+- query =
+    DIVIDE(
+      SUM(
+        MV(
+          industry_other_non_energetic_other_ghg,
+          industry_non_specified_energetic_other_ghg,
+          direct_reporting_emissions_other_ghg_emissions
+        )
+      ),
+      THOUSANDS
+    )
+- unit = T
