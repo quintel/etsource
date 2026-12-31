@@ -11,7 +11,7 @@ gem 'rake'
 
 group :development, :test do
   gem 'roo'
-  gem 'atlas',    ref: '7e93296', github: 'quintel/atlas'
+  gem 'atlas',    ref: 'd86dc99', github: 'quintel/atlas'
   gem "ostruct"
 end
 
